@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from typing import Literal
+from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
@@ -80,11 +81,17 @@ class ActionProposal(BaseModel):
 
 
 class Answer(BaseModel):
-    """Interface-independent answer contract."""
+    """Interface-independent answer contract.
 
+    ``answer_id`` links feedback to one answer; ``warnings`` carries
+    conflict, staleness, missing-evidence and safety notices for the interface.
+    """
+
+    answer_id: str = Field(default_factory=lambda: f"ANS-{uuid4().hex[:10].upper()}")
     status: AnswerStatus
     text: str
     retrieval_mode: RetrievalMode = "lexical"
     citations: list[Citation] = Field(default_factory=list)
     trace: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
     action_proposal: ActionProposal | None = None

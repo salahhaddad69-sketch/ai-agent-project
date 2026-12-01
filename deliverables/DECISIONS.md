@@ -82,3 +82,14 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:** Option (b). **Rejected (a)** because the prompt alone cannot stop invented citations or leaks. Owner: product owner.
 - **Consequences or follow-up:** Observed grounding error: in MAYA-001 the model attributed Maya's own Slack message (SLACK-CX-201) to Nora Kim. Re-check in Phase 8; consider showing authors more prominently.
 - **Status:** Accepted
+
+### Decision: One-column interface with a separate approval box
+
+- **Phase:** 7 – Product experience
+- **Context:** The interface must show identity and role, answer status, retrieval mode, citations, warnings, the tool trace, index status and feedback, and keep action approval separate from the chat. The final presentation uses screenshots.
+- **Options considered:** (A) a sidebar with status and the approval panel; (B) one column with a status bar on top, the chat, and a framed approval box below the chat.
+- **Coding-agent contribution:** Built option B in Streamlit: status bar (employee, search style, index freshness + refresh), status badges, plain-language warnings (insufficient evidence, outdated or conflicting information corrected, archived source, removed citation, embedded instructions ignored, action pending), a sources panel that re-checks permission before showing original text, a tools-used panel, thumbs feedback with an optional reason, and the approval box (approve / save edit / reject). The embedding model is preloaded once. FastAPI got matching endpoints (`/ask`, `/ask/baseline`, `/status`, `/actions/{id}` approve/edit/reject, `/feedback`). The answer contract gained `answer_id` and `warnings`.
+- **Evidence reviewed:** Headless Streamlit run: draft request → "Answered" + pending warning + decision box → Approve → confirmation, box removed, no exceptions. 56 offline tests pass, including the API identity, approval and feedback tests.
+- **Decision and owner:** Option B: easier to read and wider for screenshots. **Rejected (A)**, the sidebar layout. Owner: product owner.
+- **Consequences or follow-up:** Feedback stores only answer ID, rating, reason, retrieval mode, status and time (`data/feedback/`, not committed). The "Sources disagree" warning uses a keyword heuristic, so it may miss or over-flag conflicts; review it in Phase 8.
+- **Status:** Accepted

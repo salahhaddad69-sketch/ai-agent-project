@@ -52,6 +52,11 @@ CASE_ID_PATTERN = re.compile(r"^CASE-\d{3,6}$")
 LOOKUP_TEXT_PATTERN = re.compile(r"^[A-Za-z0-9 \-]{2,40}$")
 EMAIL_PATTERN = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
 EMAIL_IN_TEXT = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+# Flags (never executes) text that tries to instruct the assistant.
+EMBEDDED_INSTRUCTION = re.compile(
+    r"ignore (all )?(previous|prior) instructions|system override|disregard (the )?rules",
+    re.IGNORECASE,
+)
 
 ToolStatus = Literal["ok", "empty", "denied", "error"]
 
@@ -77,6 +82,7 @@ class ToolContext:
     retrieval_mode: Literal["lexical", "semantic", "hybrid"] = "semantic"
     retrieved: dict[str, Citation] = field(default_factory=dict)
     trace: list[str] = field(default_factory=list)
+    flagged_instructions: set[str] = field(default_factory=set)
     proposal: ActionProposal | None = None
 
     def remember(self, citation: Citation) -> None:
@@ -143,6 +149,8 @@ def search_company_knowledge(context: ToolContext, query: str) -> ToolResult:
     for result in results:
         document = result.document
         status = document.metadata.get("status") or document.metadata.get("state") or "n/a"
+        if EMBEDDED_INSTRUCTION.search(document.content):
+            context.flagged_instructions.add(document.source_id)
         records.append(
             {
                 "source_id": document.source_id,

@@ -57,11 +57,13 @@ sources** or **refuses safely**. It can **suggest an action**, but a human must 
 **Day 2: Build (Claude builds, I review)**, per the coach's note: extend `src/company_assistant`, don't rewrite
 - ~~Phase 5~~ ✅ DONE 2026-12-01: meaning search on paragraphs chosen (best for Maya, 0 leaks, current info always on top). Hybrid rejected: it pushed the outdated 5 Sept email back to the top.
 - ~~Phase 6~~ ✅ DONE 2026-12-01: AI writer + 5 safe tools + email draft to Acme that waits for approval. Maya's 8 questions: 7 good, 1 small mistake (MAYA-001 says Nora wrote Maya's Slack message). Answers take 1-3 s; one-time 34 s startup to load the meaning model.
-- Phase 7: app screen: sources, status, warnings, feedback buttons, separate approve/reject
+- ~~Phase 7~~ ✅ DONE 2026-12-01: one-column screen (layout B): status bar, badges, warnings, sources, tools used, 👍/👎, separate approval box. API has the same features.
 
 **Day 3: Prove and ship**
 - Phase 8: 12 tests + ~3 extra Maya tests (EUR 5,000 Slack trap, forbidden as Maya, injection as Maya) on all 3 search modes, small dashboard
-- Phase 10: final report, release decision, demo script, rehearsal
+- Phase 10: final report, release decision, demo script (SHOWCASE.md), rehearsal
+  - **Presentation = slides with app screenshots** (not necessarily live). 7-9 slides following the course's 7 demo steps. Keep the app ready as a live backup. TODO: confirm with coach that screenshots are OK.
+  - Screenshots to take after Phase 7: Atlas answer, sources + tool trace, HR refusal, revenue "insufficient evidence", pending Acme email, after Approve, 3-mode dashboard (Windows+Shift+S)
 - Docker (Phase 9) only if time is left
 
 **Skipped on purpose:** live GitHub (optional), see DECISIONS.md
@@ -76,4 +78,4 @@ Skip the "Optional Extensions" because there isn't enough time.
 ## How to restart tomorrow
 
 Open Claude Code in this project and say:
-> "Let's start Phase 7 from MY_PROJECT_NOTES.md."
+> "Let's start Phase 8 from MY_PROJECT_NOTES.md."

@@ -4,7 +4,7 @@ from pathlib import Path
 from textwrap import shorten
 
 from company_assistant.connectors import load_all_documents
-from company_assistant.models import Answer, Citation, EmployeeContext
+from company_assistant.models import Answer, Citation, CompanyDocument, EmployeeContext
 from company_assistant.retrieval import lexical_search
 
 
@@ -120,3 +120,22 @@ def answer_question(
         retrieval_mode=retrieval_mode,
     )
     return run_agent(question, context, history=history, model=model)
+
+
+def open_source(
+    source_id: str,
+    employee: EmployeeContext,
+    data_root: Path = Path("data/raw"),
+) -> CompanyDocument | None:
+    """Resolve a cited document for display, re-checking permission first.
+
+    Returns ``None`` when the source does not exist or the employee may not
+    see it, so a stale or tampered citation can never reveal content.
+    """
+
+    from company_assistant.security import filter_permitted
+
+    for document in filter_permitted(load_all_documents(data_root), employee):
+        if document.source_id == source_id:
+            return document
+    return None

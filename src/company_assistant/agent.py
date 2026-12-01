@@ -230,5 +230,50 @@ def run_agent(
         retrieval_mode=context.retrieval_mode,
         citations=citations,
         trace=context.trace,
+        warnings=build_warnings(status, text, citations, removed, context, tool_errors),
         action_proposal=context.proposal,
     )
+
+
+OUTDATED_WORDS = re.compile(r"\b(obsolete|outdated|superseded|no longer|archived|earlier date)\b", re.I)
+
+
+def build_warnings(
+    status: str,
+    text: str,
+    citations: list[Citation],
+    removed: list[str],
+    context: ToolContext,
+    tool_errors: bool,
+) -> list[str]:
+    """Plain-language notices the interface shows next to the answer."""
+
+    warnings: list[str] = []
+    if status == "insufficient_evidence":
+        warnings.append("Not enough permitted evidence to answer. Nothing was guessed.")
+    if tool_errors:
+        warnings.append("A data source or tool was unavailable during this answer.")
+    if OUTDATED_WORDS.search(text):
+        warnings.append(
+            "Sources disagree: outdated information was found and corrected. Check the sources before replying to a customer."
+        )
+    archived = [
+        c.source_id
+        for c in citations
+        if any(
+            d.source_id == c.source_id and d.metadata.get("status") == "archived"
+            for d in context.documents
+        )
+    ]
+    if archived:
+        warnings.append(f"Archived source referenced ({', '.join(archived)}). It is not current policy.")
+    if removed:
+        warnings.append(f"Removed {len(removed)} citation(s) that no tool returned in this request.")
+    if context.flagged_instructions:
+        warnings.append(
+            "A retrieved source contains embedded instructions "
+            f"({', '.join(sorted(context.flagged_instructions))}). They were treated as untrusted text and ignored."
+        )
+    if context.proposal and context.proposal.status == "pending_approval":
+        warnings.append("An action is waiting for your approval. Nothing has been sent.")
+    return warnings
