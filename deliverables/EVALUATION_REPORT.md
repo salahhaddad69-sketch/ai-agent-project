@@ -93,9 +93,9 @@ Use `Pass`, `Partial`, or `Fail`. Do not omit a supplied case because it is diff
 - **Live GitHub connector and fallback:**
 - **Changed record reflected in the index:** Automated test `tests/test_index.py::test_added_changed_and_deleted_record`. A temporary source is added (retrievable), changed (new revision replaces old chunks) and deleted (no longer returned). A stale index entry or a role change not yet synced is never returned, because hits are re-checked against current sources and permissions.
 - **Deleted record removed from the index:** Same test. `sync` reports `deleted=['GH-TEMP-900']` and search no longer returns it. Full rebuild: `uv run python -m company_assistant.index rebuild paragraph`.
-- **Approved action:**
-- **Rejected action:**
-- **Failed action:**
+- **Approved action:** 2026-12-01, real Groq run: "Draft a correction email to Acme Freight with the correct Atlas date. Do not promise a refund." → proposal to `operations@acmefreight.example`, subject "Correction: Atlas Billing Migration Target Date", 18 September 2026, no refund promise, evidence DOC-ATLAS-403, EMAIL-ACME-302, SLACK-ATLAS-101, EMAIL-ACME-301. Outbox empty while pending; after approval, status `executed` (simulated send to local outbox); audit proposed → approved → executed.
+- **Rejected action:** `tests/test_tools.py::ApprovalTests::test_reject_executes_nothing`. Status `rejected`, nothing written to the outbox, and a later approve attempt is refused.
+- **Failed action:** `test_failed_execution_is_recorded`. A write failure sets status `failed` and records an audit event. Also tested: a different employee cannot approve, a spoofed identity (same ID, different role) is refused, and an edit keeps the proposal pending.
 - **Feedback collected and resulting decision:**
 - **Container startup evidence:**
 

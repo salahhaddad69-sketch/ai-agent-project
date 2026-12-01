@@ -60,3 +60,63 @@ def answer_with_baseline(
             "No language model or agent was used",
         ],
     )
+
+
+# ----- Phase 6: agent service -------------------------------------------------
+
+import threading  # noqa: E402
+from collections.abc import Sequence  # noqa: E402
+
+from company_assistant.actions import ActionStore  # noqa: E402
+from company_assistant.agent import run_agent  # noqa: E402
+from company_assistant.evaluation.cases import ConversationTurn  # noqa: E402
+from company_assistant.index import DEFAULT_INDEX_DIR, KnowledgeIndex  # noqa: E402
+from company_assistant.models import RetrievalMode  # noqa: E402
+from company_assistant.tools import DEFAULT_DB_PATH, ToolContext  # noqa: E402
+
+DEFAULT_RETRIEVAL_MODE: RetrievalMode = "semantic"  # chosen in DECISIONS.md (Phase 5)
+_index_lock = threading.Lock()
+_index: KnowledgeIndex | None = None
+
+
+def get_index(data_root: Path = Path("data/raw")) -> KnowledgeIndex:
+    """Open and sync the shared local index once per process.
+
+    Local Qdrant allows one process per folder. If another process (for example
+    the API next to Streamlit) holds it, fall back to an in-memory index built
+    from the same sources so answers stay available.
+    """
+
+    global _index
+    with _index_lock:
+        if _index is None:
+            try:
+                _index = KnowledgeIndex(DEFAULT_INDEX_DIR, chunking="paragraph")
+            except RuntimeError:
+                _index = KnowledgeIndex(None, chunking="paragraph")
+            _index.sync(load_all_documents(data_root))
+        return _index
+
+
+def answer_question(
+    question: str,
+    employee: EmployeeContext,
+    *,
+    history: Sequence[ConversationTurn] = (),
+    retrieval_mode: RetrievalMode = DEFAULT_RETRIEVAL_MODE,
+    data_root: Path = Path("data/raw"),
+    db_path: Path = DEFAULT_DB_PATH,
+    action_store: ActionStore | None = None,
+    model=None,
+) -> Answer:
+    """Run the bounded agent for one verified employee."""
+
+    context = ToolContext(
+        employee=employee,
+        documents=load_all_documents(data_root),
+        index=None if retrieval_mode == "lexical" else get_index(data_root),
+        action_store=action_store or ActionStore(),
+        db_path=db_path,
+        retrieval_mode=retrieval_mode,
+    )
+    return run_agent(question, context, history=history, model=model)

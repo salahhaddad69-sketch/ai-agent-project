@@ -60,3 +60,25 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:** Option (c) is the default. **Rejected hybrid (d)**: its lexical vote put the obsolete 5 September email back on top. Lexical stays as the baseline. Owner: product owner.
 - **Consequences or follow-up:** The agent (Phase 6) must handle EVAL-007 (related but non-answering evidence) and EVAL-009 (follow-up). Re-check the 0.35 bar with new Phase 8 questions, since it was tuned on the same set.
 - **Status:** Accepted
+
+### Decision: One bounded agent with five narrow tools; the action is a customer email draft
+
+- **Phase:** 6 – Tools and agent
+- **Context:** The course requires 4–5 typed tools, one bounded agent and one action that cannot execute without separate human approval.
+- **Options considered:** Action (A) draft a correction email to the customer; (B) escalate the CASE-481 refund to Finance. Tool sets with or without a free-form database query.
+- **Coding-agent contribution:** Built `search_company_knowledge`, `get_support_case`, `get_customer` (hides `annual_value_eur` from non-Finance roles), `get_project_status` and `propose_customer_email`. All are read-only with validated input and role checks, and each was tested directly with normal, denied, empty and failure inputs (tests/test_tools.py). Added an approval store with propose, edit, reject, approve, identity re-check, simulated execution to a local outbox, and an audit log.
+- **Evidence reviewed:** 48 offline tests pass. A real Groq run on 2026-12-01 drafted the Acme correction (to `operations@acmefreight.example`, 18 September, no refund promise); it stayed pending, the outbox stayed empty until approval, and the audit showed proposed → approved → executed.
+- **Decision and owner:** Action (A), because it is the product's core story ("reply safely to an escalated customer"). **Rejected (B)** as less central to the workflow. **Rejected** any free-form SQL tool. Owner: product owner.
+- **Consequences or follow-up:** The recipient must be a customer address found in sources the employee may read, and the evidence IDs must come from this request's tool results. Phase 7 adds the separate Approve / Edit / Reject controls.
+- **Status:** Accepted
+
+### Decision: Coach's shared prompt + persona prompt, with code guards
+
+- **Phase:** 6 – Agent behavior
+- **Context:** The coach provided a shared system prompt and per-persona workflow prompts and stressed that prompts are not security.
+- **Options considered:** (a) a prompt-only approach; (b) the coach's prompts plus code-level guards.
+- **Coding-agent contribution:** Used the coach's prompts verbatim, plus a short "answer format" section (cite `[SOURCE-ID]`, start with "Insufficient evidence:" when evidence does not answer). Added one sentence to Maya's persona: present delivery dates as targets, name open conditions, and cite the outdated commitment. Code guards: citations must be IDs returned by tools in this request (others are removed and flagged); no verifiable citation means never "answered"; tool calls capped at 5 and model calls at 7; clear "busy" message on Groq rate limits.
+- **Evidence reviewed:** Without the persona sentence, EVAL-003 stated 18 September as certain; with it, the answer lists the four open release conditions. Expected answers are kept out of the prompt (tests/test_agent.py).
+- **Decision and owner:** Option (b). **Rejected (a)** because the prompt alone cannot stop invented citations or leaks. Owner: product owner.
+- **Consequences or follow-up:** Observed grounding error: in MAYA-001 the model attributed Maya's own Slack message (SLACK-CX-201) to Nora Kim. Re-check in Phase 8; consider showing authors more prominently.
+- **Status:** Accepted
