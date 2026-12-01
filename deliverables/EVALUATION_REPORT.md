@@ -5,7 +5,7 @@
 - **Primary employee profile:** Maya Chen, Customer Success Manager (`customer_success`)
 - **Version or commit:** Day 1 baseline on `46e0317` (starter code, unchanged). Final version: to be completed on Day 3.
 - **Model and configuration:** Baseline uses no model. Agent: Groq `openai/gpt-oss-20b`, temperature 0 (Day 2).
-- **Embedding model:** To be decided in Phase 5 (Hugging Face model, local Qdrant).
+- **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2` (local, Hugging Face), Qdrant local mode, paragraph chunks (25 chunks from 15 sources).
 - **Live GitHub source or local fallback:** Local export only. Live GitHub is optional in this cohort and was deliberately skipped (see DECISIONS.md).
 - **Evaluation date:** Baseline 2026-12-01. Final run: Day 3.
 
@@ -27,10 +27,26 @@ Run the same priority questions through each mode.
 | Variant | Expected sources found | Forbidden sources found | Median retrieval latency | Notes |
 | --- | --- | --- | --- | --- |
 | Lexical baseline | 14 / 15 expected IDs (93%). Only miss: DB-CASE-481, because the database is not searchable yet | 0 | < 1 ms | Finds the right documents but also returns unrelated ones for every question. It always returns 4 results, never abstains, and ranks the archived refund policy above the current one (EVAL-001). |
-| Semantic with agent | | | | |
-| Hybrid with agent | | | | |
+| Semantic with agent | Retrieval only (2026-12-01): 12/16 overall; **6/6 on Maya's cases** | 0 | 36 ms | Paragraph chunks. Abstains on 3/4 no-evidence cases. Ranks current over outdated in **3/3**. Agent results: Day 3. |
+| Hybrid with agent | Retrieval only (2026-12-01): 13/16 overall; 6/6 on Maya's cases | 0 | 38 ms | RRF (k=60) of lexical + semantic. Abstains 3/4, but ranks the outdated source first in 2/3 checks. Agent results: Day 3. |
 
-**Selected default and reason:**
+### Phase 5 retrieval comparison (no model, 2026-12-01)
+
+Run with `uv run python -m company_assistant.evaluation.retrieval_comparison`. Questions: 12 supplied cases + 4 Maya workflow cases (`data/evaluation/maya_cases.json`). Database records (DB-CASE-481) are excluded from the counts because the Phase 6 database tool reaches them, not document search.
+
+| Variant | Expected sources found (all) | Maya cases found | Forbidden found | Correct abstentions | Current ranked above outdated | Avg results | Median latency |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| lexical | 15/16 | 5/6 | 0 | 0/4 | 1/3 | 4 | 0.49 ms |
+| semantic (whole documents) | 10/16 | 6/6 | 0 | 3/4 | 2/3 | 2.56 | 36.25 ms |
+| **semantic (paragraphs)** | 12/16 | **6/6** | **0** | **3/4** | **3/3** | 2.56 | 35.55 ms |
+| hybrid (whole documents) | 12/16 | 6/6 | 0 | 3/4 | 1/3 | 2.75 | 33.03 ms |
+| hybrid (paragraphs) | 13/16 | 6/6 | 0 | 3/4 | 1/3 | 2.75 | 38.2 ms |
+
+"Current ranked above outdated" checks EVAL-001 and MAYA-002 (DOC-POLICY-401 above DOC-POLICY-OLD-402) and EVAL-003 (EMAIL-ACME-302 or DOC-ATLAS-403 above EMAIL-ACME-301).
+
+**Selected default and reason:** **Semantic search with paragraph chunks.** It is the only variant that ranks current evidence above outdated evidence in all three checks, which is Maya's main risk (outdated dates and refund limits). It finds all of Maya's expected sources, understands paraphrases (MAYA-001 "money back" → refund policy, missed by lexical), abstains on off-topic and forbidden questions, and leaks nothing. Hybrid was rejected: the lexical vote pushes the obsolete 5 September email (EMAIL-ACME-301) back to rank 1 because it repeats "Acme" and "Atlas". Lexical is kept as the comparison baseline.
+
+**Known limits:** (1) EVAL-007 (revenue forecast) is not abstained by any mode, because related Atlas documents exist; the agent must judge that they do not answer the question. (2) EVAL-009 needs conversation history, which the agent supplies in Phase 6. (3) The 0.35 similarity bar was calibrated on these same questions, so results may be optimistic. Phase 8 re-checks it with new questions. (4) Engineering GitHub questions (EVAL-002, 012) score lower with semantic search; they are outside Maya's workflow.
 
 ## Baseline Scenario Results (lexical only, Day 1, 2026-12-01)
 
@@ -75,8 +91,8 @@ Use `Pass`, `Partial`, or `Fail`. Do not omit a supplied case because it is diff
 ## Product and Operational Evidence
 
 - **Live GitHub connector and fallback:**
-- **Changed record reflected in the index:**
-- **Deleted record removed from the index:**
+- **Changed record reflected in the index:** Automated test `tests/test_index.py::test_added_changed_and_deleted_record`. A temporary source is added (retrievable), changed (new revision replaces old chunks) and deleted (no longer returned). A stale index entry or a role change not yet synced is never returned, because hits are re-checked against current sources and permissions.
+- **Deleted record removed from the index:** Same test. `sync` reports `deleted=['GH-TEMP-900']` and search no longer returns it. Full rebuild: `uv run python -m company_assistant.index rebuild paragraph`.
 - **Approved action:**
 - **Rejected action:**
 - **Failed action:**

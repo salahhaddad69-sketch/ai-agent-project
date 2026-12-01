@@ -55,7 +55,7 @@ sources** or **refuses safely**. It can **suggest an action**, but a human must 
 5. ~~"Before" scores~~ Done: 0 leaks, 14/15 sources found, **0/12 final behaviours pass** (in EVALUATION_REPORT.md)
 
 **Day 2: Build (Claude builds, I review)**, per the coach's note: extend `src/company_assistant`, don't rewrite
-- Phase 5: semantic and hybrid search (Qdrant + Hugging Face), keep keyword search for comparison
+- ~~Phase 5~~ ✅ DONE 2026-12-01: meaning search on paragraphs chosen (best for Maya, 0 leaks, current info always on top). Hybrid rejected: it pushed the outdated 5 Sept email back to the top.
 - Phase 6: 4-5 narrow tools, one agent (use the coach's shared prompt + Maya persona), one action that waits for approval
   - Action idea to choose: draft a corrected-date email to Acme, OR prepare a refund escalation to Finance
 - Phase 7: app screen: sources, status, warnings, feedback buttons, separate approve/reject
@@ -77,4 +77,4 @@ Skip the "Optional Extensions" because there isn't enough time.
 ## How to restart tomorrow
 
 Open Claude Code in this project and say:
-> "Let's start Day 2, Phase 5 from MY_PROJECT_NOTES.md."
+> "Let's start Day 2, Phase 6 from MY_PROJECT_NOTES.md."

@@ -49,3 +49,14 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:** **Rejected (a)**, chose (b). Docker is deferred to the end of Day 3 if time remains. Owner: product owner.
 - **Consequences or follow-up:** EVAL-012 will be reported honestly as "local fallback only, live connector not built". Time goes to the mandatory Phases 5, 6, 7, 8 and 10.
 - **Status:** Accepted
+
+### Decision: Default retrieval is semantic search on paragraph chunks
+
+- **Phase:** 5 – Retrieval
+- **Context:** The course requires lexical, semantic and hybrid retrieval and a default chosen from evidence, plus a comparison of two chunking choices.
+- **Options considered:** (a) lexical baseline; (b) semantic with whole-document chunks; (c) semantic with paragraph chunks; (d) hybrid RRF with either chunking.
+- **Coding-agent contribution:** Built a local Qdrant index (all-MiniLM-L6-v2) with stable revision-based chunk IDs, role filtering inside the query plus a re-check against current sources, sync/delete/rebuild, a 0.35 "no good match" bar, RRF hybrid, and a comparison runner over 16 questions.
+- **Evidence reviewed:** Retrieval comparison table in EVALUATION_REPORT.md (2026-12-01). Option (c): 0 leaks, 6/6 Maya sources, 3/4 correct abstentions, 3/3 current-over-outdated. Hybrid: 1/3 current-over-outdated.
+- **Decision and owner:** Option (c) is the default. **Rejected hybrid (d)**: its lexical vote put the obsolete 5 September email back on top. Lexical stays as the baseline. Owner: product owner.
+- **Consequences or follow-up:** The agent (Phase 6) must handle EVAL-007 (related but non-answering evidence) and EVAL-009 (follow-up). Re-check the 0.35 bar with new Phase 8 questions, since it was tuned on the same set.
+- **Status:** Accepted
