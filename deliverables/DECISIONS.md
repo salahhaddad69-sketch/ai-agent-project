@@ -93,3 +93,14 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:** Option B: easier to read and wider for screenshots. **Rejected (A)**, the sidebar layout. Owner: product owner.
 - **Consequences or follow-up:** Feedback stores only answer ID, rating, reason, retrieval mode, status and time (`data/feedback/`, not committed). The "Sources disagree" warning uses a keyword heuristic, so it may miss or over-flag conflicts; review it in Phase 8.
 - **Status:** Accepted
+
+### Decision: Keep semantic search + agent after the end-to-end comparison
+
+- **Phase:** 8 – Evaluation
+- **Context:** The course requires comparing the lexical baseline, semantic + agent and hybrid + agent on the same question set, with thresholds fixed before the results, and confirming the default from evidence.
+- **Options considered:** (a) keyword baseline (no model); (b) semantic + agent (current default); (c) hybrid + agent.
+- **Coding-agent contribution:** Built a resumable evaluation runner (19 cases: 12 supplied + 7 Maya cases, three of them new: injection as Maya, email approval, EUR 5,000 Slack trap), layer-by-layer scoring rules with offline tests, setups for the database failure and the index add/delete case, pacing for the free Groq tier, and an Evaluation page in the app. Read every answer and corrected 5 automatic grades (`data/evaluation/review_notes.json`).
+- **Evidence reviewed:** EVALUATION_REPORT.md, Phase 8 section (2026-12-02). Baseline 0 Pass; semantic 16 Pass / 3 Partial / 0 Fail; hybrid 15 / 4 / 0. Both agent variants: Maya 11/11, 0 leaks, 0 unapproved actions. Semantic 18/18 correct answer-or-refuse, hybrid 16/18 (two correct answers without source IDs labelled "not enough evidence").
+- **Decision and owner:** Keep (b). **Rejected (c)** again: equal on Maya's cases, but it produced uncited answers and ranks outdated evidence higher at retrieval level. Owner: product owner (confirmed 2026-12-02).
+- **Consequences or follow-up:** Known limits to state in the demo: no engineering action proposals (EVAL-010), the agent answers about a deleted record from other evidence (EVAL-011), no local-export disclosure for GitHub (EVAL-012), generic refusal wording, and slow abstention on unanswerable questions under the free-tier rate limit.
+- **Status:** Accepted

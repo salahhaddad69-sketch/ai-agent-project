@@ -12,6 +12,16 @@ from pydantic import SecretStr
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
+# Trust the operating system's certificate store. Antivirus HTTPS scanning or a
+# company proxy (for example Kaspersky) replaces provider certificates with its
+# own root, which Windows trusts but Python's bundled list does not.
+try:
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:  # pragma: no cover - optional; plain TLS still works without it
+    pass
+
 PROVIDERS = {
     "groq": ("groq", "openai/gpt-oss-20b"),
     "mistral": ("mistralai", "ministral-14b-latest"),
@@ -21,7 +31,7 @@ PROVIDERS = {
 
 
 def create_chat_model(
-    *, temperature: float = 0, max_tokens: int = 1024
+    *, temperature: float = 0, max_tokens: int = 1024, max_retries: int = 0
 ) -> BaseChatModel:
     """Select only the requested provider and its own key, without API calls."""
     name = os.getenv("LLM_PROVIDER", "groq").strip().lower()
@@ -51,7 +61,7 @@ def create_chat_model(
         temperature=temperature,
         max_tokens=max_tokens,
         timeout=30000 if name == "openrouter" else 30,
-        max_retries=0,
+        max_retries=max_retries,
         **options,
     )
 

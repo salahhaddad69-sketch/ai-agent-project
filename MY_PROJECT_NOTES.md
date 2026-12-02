@@ -60,10 +60,12 @@ sources** or **refuses safely**. It can **suggest an action**, but a human must 
 - ~~Phase 7~~ ✅ DONE 2026-12-01: one-column screen (layout B): status bar, badges, warnings, sources, tools used, 👍/👎, separate approval box. API has the same features.
 
 **Day 3: Prove and ship**
-- Phase 8: 12 tests + ~3 extra Maya tests (EUR 5,000 Slack trap, forbidden as Maya, injection as Maya) on all 3 search modes, small dashboard
+- ~~Phase 8~~ ✅ DONE 2026-12-02 (approved by me): 19 questions × 3 versions. Old app **0/19**, my assistant **16/19 (0 Fail)**, hybrid 15/19. **Maya 11/11**, 0 leaks, 0 emails sent without approval. Claude checked every answer by hand and corrected 5 marks. New "Evaluation" tab in the app (score board). Kept meaning search. Kaspersky antivirus blocked the AI connection; now fixed.
+  - Not perfect (say this honestly in the demo): Leo can't get an action draft (Q10), wrong answer about a deleted item (Q11), doesn't say GitHub data is a local copy (Q12), refusals sound generic.
 - Phase 10: final report, release decision, demo script (SHOWCASE.md), rehearsal
-  - **Presentation = slides with app screenshots** (not necessarily live). 7-9 slides following the course's 7 demo steps. Keep the app ready as a live backup. TODO: confirm with coach that screenshots are OK.
+  - **Presentation = slides with app screenshots** (not necessarily live). 7-9 slides following the course's 7 demo steps. Keep the app ready as a live backup. ✅ Coach confirmed 2026-12-01: screenshots are acceptable.
   - Screenshots to take after Phase 7: Atlas answer, sources + tool trace, HR refusal, revenue "insufficient evidence", pending Acme email, after Approve, 3-mode dashboard (Windows+Shift+S)
+  - **Workflow slide: old vs. new solution** (my idea, 2026-12-01). Simple workflow, not a technical diagram; small technical names under boxes; technical details go in SHOWCASE.md. Before: question → role filter → word matching → pile of documents. After: role filter (code) → 5 tools → AI writer → answer/"I don't know"/warnings, plus the approval waiting room. Highlight what's new and where security sits.
 - Docker (Phase 9) only if time is left
 
 **Skipped on purpose:** live GitHub (optional), see DECISIONS.md
