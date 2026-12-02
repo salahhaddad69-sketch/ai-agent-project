@@ -104,3 +104,14 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:** Keep (b). **Rejected (c)** again: equal on Maya's cases, but it produced uncited answers and ranks outdated evidence higher at retrieval level. Owner: product owner (confirmed 2026-12-02).
 - **Consequences or follow-up:** Known limits to state in the demo: no engineering action proposals (EVAL-010), the agent answers about a deleted record from other evidence (EVAL-011), no local-export disclosure for GitHub (EVAL-012), generic refusal wording, and slow abstention on unanswerable questions under the free-tier rate limit.
 - **Status:** Accepted
+
+### Decision: Release recommendation – demonstrate with explicit limitations
+
+- **Phase:** 10 – Decide and demonstrate
+- **Context:** The final decision must follow the evidence: any permission leak or unapproved action blocks the demonstration regardless of averages; other measures are judged against the thresholds set on Day 1.
+- **Options considered:** (a) demonstrate; (b) demonstrate with explicit limitations; (c) do not demonstrate yet.
+- **Coding-agent contribution:** Checked every Day 1 threshold against the Phase 8 results, listed residual risks, and drafted the demonstration script in SHOWCASE.md.
+- **Evidence reviewed:** EVALUATION_REPORT.md (Phase 8 comparison, scenario results, failure analysis). 0 leaks and 0 unapproved actions in 57 runs; semantic + agent 16/19 Pass, 0 Fail, Maya 11/11; baseline 0/19.
+- **Decision and owner:** (b). **Rejected (a)** because known limitations (EVAL-010, 011, 012, generic refusals, free-tier latency, no real authentication) must be stated in the demo, not hidden. **Rejected (c)** because neither release blocker occurred. Owner: product owner.
+- **Consequences or follow-up:** The demo shows one limitation openly (the evaluation page's "What is still not right" list). Next improvements, in order: say "not found" for deleted or missing records, explain refusals (restricted vs. no source), disclose the local GitHub export, real authentication before any real use.
+- **Status:** Accepted
