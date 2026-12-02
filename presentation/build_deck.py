@@ -169,13 +169,13 @@ def fitted_width(path, max_w, max_h, pad=0.12):
     return w_px * min((max_w - 2 * pad) / w_px, (max_h - 2 * pad) / h_px) + 2 * pad
 
 
-def kicker(slide, time_label, moment, dark=False):
-    """Story motif: a gold time chip + the moment label, top left on every story slide."""
+def kicker(slide, part_label, moment, dark=False):
+    """Signpost: a gold chip with the part of the talk (matches the outline) + a short label."""
 
-    chip = box(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 0.6, 0.42, 0.95, 0.36, fill=GOLD, radius=0.5,
-               name="Time chip")
-    shape_text(chip, time_label, size=13, color=NAVY)
-    text(slide, 1.7, 0.42, 6, 0.36, moment.upper(), size=13, bold=True,
+    chip = box(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 0.6, 0.42, 1.55, 0.36, fill=GOLD, radius=0.5,
+               name="Part chip")
+    shape_text(chip, part_label, size=13, color=NAVY)
+    text(slide, 2.3, 0.42, 7, 0.36, moment.upper(), size=13, bold=True,
          color=GOLD if dark else MUTED, anchor=MSO_ANCHOR.MIDDLE, name="Moment label")
 
 
@@ -245,19 +245,19 @@ s.notes_slide.notes_text_frame.text = (
 
 # 1b ----- Outline: today's story ---------------------------------------------------------------
 s = new_slide()
-kicker(s, "Outline", "Today's story")
+kicker(s, "Outline", "The plan for today")
 title(s, "Today's story in five stops")
 stops = [
-    ("09:05", "The problem", "Maya sent a customer the wrong date"),
-    ("09:08", "What changed", "The old app vs. our assistant"),
-    ("09:12", "Four moments", "The assistant at work, step by step"),
-    ("Proof", "The test", "19 questions, 3 versions"),
+    ("Problem", "Maya's bad morning", "She sent a customer the wrong date"),
+    ("Change", "Old vs. new", "The old app vs. our assistant"),
+    ("Demo", "Four moments", "The assistant at work, step by step"),
+    ("Proof", "The test results", "19 questions, 3 versions"),
     ("Verdict", "Is it ready?", "My recommendation"),
 ]
 connector(s, 1.6, 4.05, 11.75, 4.05, color=SOFT, width=3)
 for i, (chip_text, head, sub) in enumerate(stops):
     cx = 1.6 + i * 2.5375
-    chip = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, cx - 0.55, 2.65, 1.1, 0.4, fill=GOLD, radius=0.5, name=f"Stop chip {i + 1}")
+    chip = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, cx - 0.65, 2.65, 1.3, 0.4, fill=GOLD, radius=0.5, name=f"Stop chip {i + 1}")
     shape_text(chip, chip_text, size=13, color=NAVY)
     dot = box(s, MSO_SHAPE.OVAL, cx - 0.45, 3.6, 0.9, 0.9, fill=NAVY, name=f"Stop {i + 1}")
     shadow(dot, 18)
@@ -271,7 +271,7 @@ s.notes_slide.notes_text_frame.text = (
 
 # 2 ----- Meet Maya: the problem ---------------------------------------------------------------
 s = new_slide()
-kicker(s, "09:05", "The problem")
+kicker(s, "1 · Problem", "Maya's situation")
 title(s, "Maya promised a customer the wrong date")
 
 card = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.6, 2.1, 5.6, 4.75, fill=TINT, radius=0.05, name="Persona card")
@@ -322,7 +322,7 @@ s.notes_slide.notes_text_frame.text = (
 
 # 3 ----- Before vs after workflow ---------------------------------------------------------------
 s = new_slide()
-kicker(s, "09:08", "What changed")
+kicker(s, "2 · Change", "Old app vs. our assistant")
 title(s, "From a pile of documents to a clear answer")
 
 
@@ -365,7 +365,7 @@ s.notes_slide.notes_text_frame.text = (
 
 # 4 ----- Moment 1: the Atlas answer ------------------------------------------------------------
 s = new_slide()
-kicker(s, "09:12", "Moment 1 · The right date")
+kicker(s, "3 · Demo", "Moment 1 of 4 · The right date")
 title(s, "“When will Atlas be ready for Acme?”")
 text(s, 0.6, 2.05, 4.9, 0.9, "Maya clicks one button. The assistant checks email, Slack and the project plan, and compares them.",
      size=16, color=INK)
@@ -389,7 +389,7 @@ s.notes_slide.notes_text_frame.text = (
 
 # 5 ----- Moment 2: sources ------------------------------------------------------------------------
 s = new_slide()
-kicker(s, "09:14", "Moment 2 · Trust, but verify")
+kicker(s, "3 · Demo", "Moment 2 of 4 · Check the facts")
 title(s, "Every sentence comes with a receipt")
 picture_card(s, S2, 0.6, 1.95, 6.2, 5.25, name="Screenshot sources and tools")
 receipts = [
@@ -416,7 +416,7 @@ s.notes_slide.notes_text_frame.text = (
 
 # 6 ----- Moment 3: the traps ------------------------------------------------------------------------
 s = new_slide()
-kicker(s, "09:20", "Moment 3 · Two traps")
+kicker(s, "3 · Demo", "Moment 3 of 4 · Two traps")
 title(s, "Two traps, two safe answers")
 for col, (x, chip_text, verdict, verdict_color, image, max_h) in enumerate([
     (0.6, "Trap 1 · Slack says: “Finance only checks refunds over EUR 5,000”",
@@ -443,7 +443,7 @@ s.notes_slide.notes_text_frame.text = (
 
 # 7 ----- Moment 4: approval ---------------------------------------------------------------------------
 s = new_slide()
-kicker(s, "09:31", "Moment 4 · The human decides")
+kicker(s, "3 · Demo", "Moment 4 of 4 · Maya decides")
 title(s, "Nothing leaves without Maya's click")
 steps = [("The AI writes the email", NAVY), ("It waits. Nothing is sent", NAVY_2), ("Maya clicks Approve → sent", GREEN)]
 for i, (label, color) in enumerate(steps):
@@ -467,7 +467,7 @@ s.notes_slide.notes_text_frame.text = (
 
 # 8 ----- The proof -----------------------------------------------------------------------------------------
 s = new_slide()
-kicker(s, "Proof", "The final exam")
+kicker(s, "4 · Proof", "The test results")
 title(s, "19 hard questions. Old app: 0. Our assistant: 16")
 chart_data = CategoryChartData()
 chart_data.categories = ["Option B (not chosen)", "Our assistant", "Old app"]
@@ -527,7 +527,7 @@ s.notes_slide.notes_text_frame.text = (
 
 # 9 ----- Verdict ---------------------------------------------------------------------------------------------
 s = new_slide(dark=True)
-kicker(s, "Verdict", "My recommendation", dark=True)
+kicker(s, "5 · Verdict", "My recommendation", dark=True)
 title(s, "Ready to show, with honest limits", dark=True)
 columns = [
     ("✓", "Safe where it matters", GREEN,
@@ -557,7 +557,7 @@ s.notes_slide.notes_text_frame.text = (
 
 # 10 ----- Backup: the dashboard ------------------------------------------------------------------------------
 s = new_slide()
-kicker(s, "Backup", "The score board in the app")
+kicker(s, "Backup", "Only if someone asks")
 title(s, "Anyone can open the evidence")
 w7 = fitted_width(S7, 12.15, 3.6)
 picture_card(s, S7, (13.333 - w7) / 2, 1.95, 12.15, 3.6, name="Screenshot evaluation overview")
