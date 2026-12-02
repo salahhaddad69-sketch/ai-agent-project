@@ -1,3 +1,46 @@
+# Northstar Internal Assistant: Maya's Customer Escalation
+
+**Delivered by Salah Haddad** · AI Product Management bootcamp (neuefische) · December 2026
+
+An internal AI assistant for the fictional company Northstar Labs, built for **Maya Chen, Customer Success Manager**. She asks a question; the assistant searches only what her role may see, answers **with sources**, says **"I don't know"** when the data has no answer, and prepares actions (a customer email) that **wait for her approval**.
+
+## Results at a Glance
+
+Same 19 questions (12 supplied + 7 from Maya's workflow) for three versions, every answer checked by hand:
+
+| Version | Pass | Partial | Fail | Maya's 11 questions | Leaks | Sent without approval |
+| --- | --- | --- | --- | --- | --- | --- |
+| Old keyword app (no AI) | 0 | 2 | 17 | 0 / 11 | 0 | 0 |
+| **Meaning search + agent (chosen)** | **16** | 3 | **0** | **11 / 11** | **0** | **0** |
+| Hybrid search + agent | 15 | 4 | 0 | 11 / 11 | 0 | 0 |
+
+**Release recommendation:** demonstrate with explicit limitations (see the evaluation report).
+
+## Where to Find Everything
+
+| What | Where |
+| --- | --- |
+| Presentation slides | [presentation/One_bad_Tuesday_for_Maya.pptx](presentation/One_bad_Tuesday_for_Maya.pptx) (speaker notes included) and [screenshots](presentation/screenshots/) |
+| Product brief, access matrix, decisions | [deliverables/](deliverables/) |
+| Evaluation report and release decision | [deliverables/EVALUATION_REPORT.md](deliverables/EVALUATION_REPORT.md) |
+| Raw evaluation results | [deliverables/evaluation_results/](deliverables/evaluation_results/) · human grade corrections: [data/evaluation/review_notes.json](data/evaluation/review_notes.json) |
+| Demo script | [deliverables/SHOWCASE.md](deliverables/SHOWCASE.md) |
+| Source code | [src/company_assistant/](src/company_assistant/) · app: [app.py](app.py), [app_pages/](app_pages/) · tests: [tests/](tests/) |
+
+## How to Run It
+
+```bash
+uv sync
+cp .env.example .env          # then add your own GROQ_API_KEY
+uv run streamlit run app.py   # Assistant + Evaluation pages at http://localhost:8501
+uv run python -m unittest discover -s tests                     # offline tests, no API key needed
+uv run python -m company_assistant.evaluation.agent_evaluation  # re-run the evaluation (about 30 min on the free Groq tier)
+```
+
+---
+
+*The original course brief follows below.*
+
 # Internal Company AI Agent Project
 
 This project brings together connected data, retrieval-augmented generation, tool-using agents, APIs, Streamlit, Docker, and product decision-making. You will direct a coding agent to build a trustworthy internal assistant for a fictional company whose knowledge is spread across messages, documents, work items, and a database.

@@ -28,6 +28,26 @@ Before the demo: select **Maya Chen** and the **Meaning (default)** search style
 
 The "before" picture is shown with numbers (0 of 19) on the Evaluation page, not with a screenshot: the **Keyword** search style in the app still uses the agent, so it is not the old starter app.
 
+## 10-Minute Timing Plan
+
+Slot: 14:30–14:45 (10 minutes presentation + 5 minutes questions). Deck: `presentation/One_bad_Tuesday_for_Maya.pptx`, speaker notes on every slide.
+
+| Slide | Topic | Target | Clock |
+| --- | --- | --- | --- |
+| 1 | Title | 0:20 | 0:20 |
+| 2 | Today's story in five stops | 0:20 | 0:40 |
+| 3 | 1 · Problem: Maya promised the wrong date | 0:50 | 1:30 |
+| 4 | 2 · Change: old app vs. our assistant | 1:00 | 2:30 |
+| 5 | 3 · Demo, moment 1: the right date | 1:00 | 3:30 |
+| 6 | 3 · Demo, moment 2: check the facts | 0:40 | 4:10 |
+| 7 | 3 · Demo, moment 3: two traps | 0:50 | 5:00 |
+| 8 | 3 · Demo, moment 4: Maya decides | 0:50 | 5:50 |
+| 9 | 4 · Proof: test results | 1:10 | 7:00 |
+| 10 | 5 · Verdict and thank you | 0:50 | 7:50 |
+| 11 | Backup: score board | only if asked | — |
+
+About 2 minutes of buffer. If running late at slide 6 (past 4:30), skip it with one sentence: "Every answer links to its sources."
+
 ## Architecture Summary
 
 - **Main components:** Streamlit interface (Assistant + Evaluation pages) and a FastAPI service with the same features; one application service; a LangChain agent with five tools (knowledge search, support case, customer, project status, customer email draft); a local Qdrant index with a local embedding model; Groq `openai/gpt-oss-20b` as the language model; a file-based action store with an audit log.

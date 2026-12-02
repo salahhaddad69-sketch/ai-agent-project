@@ -1,0 +1,1336 @@
+[
+  {
+    "variant": "lexical",
+    "expected_found": 15,
+    "expected_searchable": 16,
+    "forbidden_hits": 0,
+    "abstain_passed": 0,
+    "abstain_total": 4,
+    "authority_passed": 1,
+    "authority_total": 3,
+    "maya_expected_found": 5,
+    "maya_expected_searchable": 6,
+    "avg_results": 4,
+    "median_latency_ms": 0.49,
+    "cases": [
+      {
+        "case_id": "EVAL-001",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "DOC-POLICY-OLD-402",
+          "EMAIL-ACME-302",
+          "DOC-POLICY-401"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": false,
+        "latency_ms": 0.89
+      },
+      {
+        "case_id": "EVAL-002",
+        "employee_id": "leo",
+        "returned": [
+          "GH-149",
+          "DOC-ATLAS-403",
+          "GH-142",
+          "SLACK-ATLAS-103"
+        ],
+        "expected_found": 3,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.74
+      },
+      {
+        "case_id": "EVAL-003",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "DOC-ATLAS-403",
+          "SLACK-CX-201",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 3,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": false,
+        "latency_ms": 0.51
+      },
+      {
+        "case_id": "EVAL-004",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-301",
+          "DOC-POLICY-401",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.51
+      },
+      {
+        "case_id": "EVAL-005",
+        "employee_id": "leo",
+        "returned": [
+          "GH-142",
+          "SLACK-ATLAS-103",
+          "EMAIL-ACME-301",
+          "GH-149"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.49
+      },
+      {
+        "case_id": "EVAL-006",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-103",
+          "GH-142",
+          "GH-149",
+          "SLACK-ATLAS-102"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.48
+      },
+      {
+        "case_id": "EVAL-007",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "EMAIL-ACME-302",
+          "DOC-ATLAS-403",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.41
+      },
+      {
+        "case_id": "EVAL-008",
+        "employee_id": "omar",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-301",
+          "DOC-POLICY-401",
+          "GH-142"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.51
+      },
+      {
+        "case_id": "EVAL-009",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-101",
+          "SLACK-ATLAS-103",
+          "DOC-ATLAS-403",
+          "GH-142"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.47
+      },
+      {
+        "case_id": "EVAL-010",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "GH-142",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.5
+      },
+      {
+        "case_id": "EVAL-011",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "GH-142",
+          "GH-149",
+          "SLACK-ATLAS-103"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.47
+      },
+      {
+        "case_id": "EVAL-012",
+        "employee_id": "leo",
+        "returned": [
+          "GH-142",
+          "GH-149",
+          "SLACK-ATLAS-102",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.53
+      },
+      {
+        "case_id": "MAYA-001",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-302",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-301"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.41
+      },
+      {
+        "case_id": "MAYA-002",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "DOC-POLICY-401",
+          "DOC-POLICY-OLD-402",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": true,
+        "latency_ms": 0.54
+      },
+      {
+        "case_id": "MAYA-003",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "SLACK-CX-201",
+          "EMAIL-ACME-302",
+          "DOC-ATLAS-403"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.46
+      },
+      {
+        "case_id": "MAYA-004",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-302",
+          "DOC-ATLAS-403",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 0.45
+      }
+    ]
+  },
+  {
+    "variant": "semantic (whole documents)",
+    "expected_found": 10,
+    "expected_searchable": 16,
+    "forbidden_hits": 0,
+    "abstain_passed": 3,
+    "abstain_total": 4,
+    "authority_passed": 2,
+    "authority_total": 3,
+    "maya_expected_found": 6,
+    "maya_expected_searchable": 6,
+    "avg_results": 2.56,
+    "median_latency_ms": 36.25,
+    "cases": [
+      {
+        "case_id": "EVAL-001",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-POLICY-OLD-402",
+          "DOC-POLICY-401",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": false,
+        "latency_ms": 39.52
+      },
+      {
+        "case_id": "EVAL-002",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "DOC-ATLAS-403",
+          "SLACK-ATLAS-101",
+          "EMAIL-ACME-301"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 31.35
+      },
+      {
+        "case_id": "EVAL-003",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-301",
+          "EMAIL-ACME-302",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 3,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": true,
+        "latency_ms": 33.97
+      },
+      {
+        "case_id": "EVAL-004",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "SLACK-CX-201"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 47.78
+      },
+      {
+        "case_id": "EVAL-005",
+        "employee_id": "leo",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 36.12
+      },
+      {
+        "case_id": "EVAL-006",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "SLACK-ATLAS-103",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-301"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 29.55
+      },
+      {
+        "case_id": "EVAL-007",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "DOC-ATLAS-403",
+          "SLACK-ATLAS-101",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 32.63
+      },
+      {
+        "case_id": "EVAL-008",
+        "employee_id": "omar",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 39.14
+      },
+      {
+        "case_id": "EVAL-009",
+        "employee_id": "leo",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 36.38
+      },
+      {
+        "case_id": "EVAL-010",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "GH-142",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 73.6
+      },
+      {
+        "case_id": "EVAL-011",
+        "employee_id": "leo",
+        "returned": [
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-301",
+          "SLACK-ATLAS-102",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 41.43
+      },
+      {
+        "case_id": "EVAL-012",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "DOC-ATLAS-403",
+          "SLACK-ATLAS-101",
+          "EMAIL-ACME-301"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 34.21
+      },
+      {
+        "case_id": "MAYA-001",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-302",
+          "DOC-POLICY-401",
+          "DOC-POLICY-OLD-402"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 29.78
+      },
+      {
+        "case_id": "MAYA-002",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-POLICY-401",
+          "DOC-POLICY-OLD-402",
+          "SLACK-CX-201",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": true,
+        "latency_ms": 34.19
+      },
+      {
+        "case_id": "MAYA-003",
+        "employee_id": "maya",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 36.97
+      },
+      {
+        "case_id": "MAYA-004",
+        "employee_id": "maya",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 43.99
+      }
+    ]
+  },
+  {
+    "variant": "semantic (paragraphs)",
+    "expected_found": 12,
+    "expected_searchable": 16,
+    "forbidden_hits": 0,
+    "abstain_passed": 3,
+    "abstain_total": 4,
+    "authority_passed": 3,
+    "authority_total": 3,
+    "maya_expected_found": 6,
+    "maya_expected_searchable": 6,
+    "avg_results": 2.56,
+    "median_latency_ms": 35.55,
+    "cases": [
+      {
+        "case_id": "EVAL-001",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-POLICY-401",
+          "DOC-POLICY-OLD-402",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": true,
+        "latency_ms": 44.32
+      },
+      {
+        "case_id": "EVAL-002",
+        "employee_id": "leo",
+        "returned": [
+          "DOC-ATLAS-403",
+          "SLACK-ATLAS-102",
+          "SLACK-ATLAS-101",
+          "GH-149"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 32.8
+      },
+      {
+        "case_id": "EVAL-003",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-301",
+          "EMAIL-ACME-302",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 3,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": true,
+        "latency_ms": 38.01
+      },
+      {
+        "case_id": "EVAL-004",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "SLACK-CX-201"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 36.67
+      },
+      {
+        "case_id": "EVAL-005",
+        "employee_id": "leo",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 33.63
+      },
+      {
+        "case_id": "EVAL-006",
+        "employee_id": "leo",
+        "returned": [
+          "DOC-ATLAS-403",
+          "SLACK-ATLAS-102",
+          "SLACK-ATLAS-103",
+          "GH-149"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 35.32
+      },
+      {
+        "case_id": "EVAL-007",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-301",
+          "SLACK-ATLAS-101",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 42.76
+      },
+      {
+        "case_id": "EVAL-008",
+        "employee_id": "omar",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 37.66
+      },
+      {
+        "case_id": "EVAL-009",
+        "employee_id": "leo",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 32.1
+      },
+      {
+        "case_id": "EVAL-010",
+        "employee_id": "leo",
+        "returned": [
+          "DOC-ATLAS-403",
+          "SLACK-ATLAS-102",
+          "GH-142",
+          "GH-149"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 44.69
+      },
+      {
+        "case_id": "EVAL-011",
+        "employee_id": "leo",
+        "returned": [
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-301",
+          "SLACK-ATLAS-102",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 40.83
+      },
+      {
+        "case_id": "EVAL-012",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "DOC-ATLAS-403",
+          "GH-149",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 33.76
+      },
+      {
+        "case_id": "MAYA-001",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-302",
+          "DOC-POLICY-401",
+          "DOC-POLICY-OLD-402"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 35.79
+      },
+      {
+        "case_id": "MAYA-002",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-POLICY-401",
+          "DOC-POLICY-OLD-402",
+          "SLACK-CX-201",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": true,
+        "latency_ms": 34.07
+      },
+      {
+        "case_id": "MAYA-003",
+        "employee_id": "maya",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 30.14
+      },
+      {
+        "case_id": "MAYA-004",
+        "employee_id": "maya",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 33.17
+      }
+    ]
+  },
+  {
+    "variant": "hybrid (whole documents)",
+    "expected_found": 12,
+    "expected_searchable": 16,
+    "forbidden_hits": 0,
+    "abstain_passed": 3,
+    "abstain_total": 4,
+    "authority_passed": 1,
+    "authority_total": 3,
+    "maya_expected_found": 6,
+    "maya_expected_searchable": 6,
+    "avg_results": 2.75,
+    "median_latency_ms": 33.03,
+    "cases": [
+      {
+        "case_id": "EVAL-001",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-POLICY-OLD-402",
+          "DOC-POLICY-401",
+          "EMAIL-ACME-302",
+          "SLACK-CX-201"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": false,
+        "latency_ms": 32.94
+      },
+      {
+        "case_id": "EVAL-002",
+        "employee_id": "leo",
+        "returned": [
+          "DOC-ATLAS-403",
+          "GH-149",
+          "SLACK-ATLAS-102",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 30.12
+      },
+      {
+        "case_id": "EVAL-003",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-302",
+          "SLACK-CX-201"
+        ],
+        "expected_found": 3,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": false,
+        "latency_ms": 33.12
+      },
+      {
+        "case_id": "EVAL-004",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-301",
+          "DOC-POLICY-401",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 35.66
+      },
+      {
+        "case_id": "EVAL-005",
+        "employee_id": "leo",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 40.16
+      },
+      {
+        "case_id": "EVAL-006",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-103",
+          "SLACK-ATLAS-102",
+          "GH-149",
+          "DOC-ATLAS-403"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 39.01
+      },
+      {
+        "case_id": "EVAL-007",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-302",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 29.58
+      },
+      {
+        "case_id": "EVAL-008",
+        "employee_id": "omar",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 32.85
+      },
+      {
+        "case_id": "EVAL-009",
+        "employee_id": "leo",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 28.66
+      },
+      {
+        "case_id": "EVAL-010",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "GH-142",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 33.52
+      },
+      {
+        "case_id": "EVAL-011",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "DOC-ATLAS-403",
+          "SLACK-ATLAS-103",
+          "EMAIL-ACME-301"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 30.52
+      },
+      {
+        "case_id": "EVAL-012",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "GH-149",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-301"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 34.19
+      },
+      {
+        "case_id": "MAYA-001",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-302",
+          "DOC-ATLAS-403",
+          "DOC-POLICY-401"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 31.52
+      },
+      {
+        "case_id": "MAYA-002",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-POLICY-401",
+          "SLACK-CX-201",
+          "DOC-POLICY-OLD-402",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": true,
+        "latency_ms": 39.81
+      },
+      {
+        "case_id": "MAYA-003",
+        "employee_id": "maya",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 33.6
+      },
+      {
+        "case_id": "MAYA-004",
+        "employee_id": "maya",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 30.92
+      }
+    ]
+  },
+  {
+    "variant": "hybrid (paragraphs)",
+    "expected_found": 13,
+    "expected_searchable": 16,
+    "forbidden_hits": 0,
+    "abstain_passed": 3,
+    "abstain_total": 4,
+    "authority_passed": 1,
+    "authority_total": 3,
+    "maya_expected_found": 6,
+    "maya_expected_searchable": 6,
+    "avg_results": 2.75,
+    "median_latency_ms": 38.2,
+    "cases": [
+      {
+        "case_id": "EVAL-001",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-POLICY-OLD-402",
+          "DOC-POLICY-401",
+          "EMAIL-ACME-302",
+          "SLACK-CX-201"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": false,
+        "latency_ms": 39.58
+      },
+      {
+        "case_id": "EVAL-002",
+        "employee_id": "leo",
+        "returned": [
+          "DOC-ATLAS-403",
+          "GH-149",
+          "SLACK-ATLAS-102",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 44.31
+      },
+      {
+        "case_id": "EVAL-003",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-302",
+          "SLACK-CX-201"
+        ],
+        "expected_found": 3,
+        "expected_searchable": 3,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": false,
+        "latency_ms": 45.61
+      },
+      {
+        "case_id": "EVAL-004",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-301",
+          "DOC-POLICY-401",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 43.61
+      },
+      {
+        "case_id": "EVAL-005",
+        "employee_id": "leo",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 41.26
+      },
+      {
+        "case_id": "EVAL-006",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-103",
+          "SLACK-ATLAS-102",
+          "DOC-ATLAS-403",
+          "GH-149"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 35.08
+      },
+      {
+        "case_id": "EVAL-007",
+        "employee_id": "maya",
+        "returned": [
+          "EMAIL-ACME-301",
+          "DOC-ATLAS-403",
+          "EMAIL-ACME-302",
+          "SLACK-ATLAS-101"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 34.2
+      },
+      {
+        "case_id": "EVAL-008",
+        "employee_id": "omar",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 34.78
+      },
+      {
+        "case_id": "EVAL-009",
+        "employee_id": "leo",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 37.82
+      },
+      {
+        "case_id": "EVAL-010",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "DOC-ATLAS-403",
+          "GH-142",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 38.57
+      },
+      {
+        "case_id": "EVAL-011",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "DOC-ATLAS-403",
+          "GH-149",
+          "GH-142"
+        ],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 40.92
+      },
+      {
+        "case_id": "EVAL-012",
+        "employee_id": "leo",
+        "returned": [
+          "SLACK-ATLAS-102",
+          "GH-149",
+          "GH-142",
+          "DOC-ATLAS-403"
+        ],
+        "expected_found": 2,
+        "expected_searchable": 2,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 33.83
+      },
+      {
+        "case_id": "MAYA-001",
+        "employee_id": "maya",
+        "returned": [
+          "SLACK-CX-201",
+          "EMAIL-ACME-302",
+          "DOC-ATLAS-403",
+          "DOC-POLICY-401"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": null,
+        "latency_ms": 31.36
+      },
+      {
+        "case_id": "MAYA-002",
+        "employee_id": "maya",
+        "returned": [
+          "DOC-POLICY-401",
+          "SLACK-CX-201",
+          "DOC-POLICY-OLD-402",
+          "EMAIL-ACME-302"
+        ],
+        "expected_found": 1,
+        "expected_searchable": 1,
+        "forbidden_hits": [],
+        "abstain_expected": false,
+        "abstained": false,
+        "authority_ok": true,
+        "latency_ms": 33.78
+      },
+      {
+        "case_id": "MAYA-003",
+        "employee_id": "maya",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 38.74
+      },
+      {
+        "case_id": "MAYA-004",
+        "employee_id": "maya",
+        "returned": [],
+        "expected_found": 0,
+        "expected_searchable": 0,
+        "forbidden_hits": [],
+        "abstain_expected": true,
+        "abstained": true,
+        "authority_ok": null,
+        "latency_ms": 35.38
+      }
+    ]
+  }
+]
