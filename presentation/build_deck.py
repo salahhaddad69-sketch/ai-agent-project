@@ -231,14 +231,42 @@ s = new_slide(dark=True)
 star(s, 0.9, 1.25, d=0.9)
 text(s, 0.9, 2.45, 11.5, 1.4, "One bad Tuesday for Maya", size=54, font=HEAD, bold=True, color=WHITE)
 text(s, 0.9, 3.75, 10.5, 1.1,
-     "How a permission-aware AI assistant turned a customer escalation into a safe, correct reply",
+     "How our AI assistant helped Maya give a customer the right answer, safely",
      size=22, color=SOFT)
+text(s, 0.9, 5.15, 9, 0.5, [[("Presented by ", {"color": SOFT, "bold": False}), ("Salah Haddad", {"color": WHITE, "bold": True})]],
+     size=20)
 text(s, 0.9, 6.35, 9, 0.4, "Northstar Labs · Internal AI assistant · AI Product Management project",
      size=14, color=GOLD, bold=True)
 text(s, 10.4, 6.35, 2.3, 0.4, "December 2026", size=14, color=SOFT, align=PP_ALIGN.RIGHT)
 s.notes_slide.notes_text_frame.text = (
-    "This is a story about one employee and one bad morning. Maya is a Customer Success Manager. "
-    "By the end you will see what the assistant did for her, how we proved it works, and whether it is ready."
+    "Hello, I am Salah Haddad. Today I will tell you a short story about one employee, Maya, and one bad morning. "
+    "You will see how our AI assistant helped her, how I tested it, and whether it is ready."
+)
+
+# 1b ----- Outline: today's story ---------------------------------------------------------------
+s = new_slide()
+kicker(s, "Outline", "Today's story")
+title(s, "Today's story in five stops")
+stops = [
+    ("09:05", "The problem", "Maya sent a customer the wrong date"),
+    ("09:08", "What changed", "The old app vs. our assistant"),
+    ("09:12", "Four moments", "The assistant at work, step by step"),
+    ("Proof", "The test", "19 questions, 3 versions"),
+    ("Verdict", "Is it ready?", "My recommendation"),
+]
+connector(s, 1.6, 4.05, 11.75, 4.05, color=SOFT, width=3)
+for i, (chip_text, head, sub) in enumerate(stops):
+    cx = 1.6 + i * 2.5375
+    chip = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, cx - 0.55, 2.65, 1.1, 0.4, fill=GOLD, radius=0.5, name=f"Stop chip {i + 1}")
+    shape_text(chip, chip_text, size=13, color=NAVY)
+    dot = box(s, MSO_SHAPE.OVAL, cx - 0.45, 3.6, 0.9, 0.9, fill=NAVY, name=f"Stop {i + 1}")
+    shadow(dot, 18)
+    shape_text(dot, str(i + 1), size=22, color=GOLD)
+    text(s, cx - 1.2, 4.75, 2.4, 0.45, head, size=18, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+    text(s, cx - 1.15, 5.22, 2.3, 0.8, sub, size=14, color=MUTED, align=PP_ALIGN.CENTER)
+s.notes_slide.notes_text_frame.text = (
+    "Here is the plan. First the problem Maya has. Then what we changed. Then four short moments from her morning, "
+    "using real screenshots from the app. Then the test results, and finally my recommendation."
 )
 
 # 2 ----- Meet Maya: the problem ---------------------------------------------------------------
@@ -257,9 +285,9 @@ shape_text(bubble, [[("“I told Acme Atlas is ready on 5 September… ", {"ital
                      ("was that even right?”", {"italic": True, "bold": True})]],
            size=15, color=INK, bold=False, align=PP_ALIGN.LEFT)
 risks = [
-    ("⚠", "The date she sent is outdated: the real target is 18 September"),
-    ("€", "An old refund limit and a Slack message disagree with the policy"),
-    ("🔒", "Secret HR files sit in the same company data"),
+    ("⚠", "The date she sent is wrong. The new date is 18 September"),
+    ("€", "Old rules and a Slack message give a wrong refund limit"),
+    ("🔒", "Secret HR files are stored in the same place"),
 ]
 for i, (icon, line) in enumerate(risks):
     yy = 5.05 + i * 0.58
@@ -274,7 +302,7 @@ sources = [
     ("💬", "Slack", cx + 2.15, cy - 0.75),
     ("📄", "Policies", cx + 1.35, cy + 1.55),
     ("🐙", "GitHub", cx - 1.35, cy + 1.55),
-    ("🗄", "Support DB", cx - 2.15, cy - 0.75),
+    ("🗄", "Support cases", cx - 2.15, cy - 0.75),
 ]
 for icon, label, sx, sy in sources:
     connector(s, cx, cy, sx, sy)
@@ -287,15 +315,15 @@ for icon, label, sx, sy in sources:
     text(s, sx - 0.9, sy + 0.6, 1.8, 0.35, label, size=14, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
 
 s.notes_slide.notes_text_frame.text = (
-    "Maya's customer Acme Freight is escalating. She already emailed them that Atlas would be ready on 5 September. "
-    "The project owner later moved it to 18 September. The facts she needs are spread over email, Slack, policies, "
-    "GitHub and the support database, and some of them are outdated or misleading. A wrong answer here costs trust or money."
+    "This is Maya. She works with customers. Her customer Acme Freight is unhappy. She already told them the new system, "
+    "Atlas, would be ready on 5 September. But the date was later moved to 18 September. The facts she needs are in five "
+    "different places, and some of them are old or wrong. One wrong answer can cost the company trust or money."
 )
 
 # 3 ----- Before vs after workflow ---------------------------------------------------------------
 s = new_slide()
 kicker(s, "09:08", "What changed")
-title(s, "From a pile of documents to a checked answer")
+title(s, "From a pile of documents to a clear answer")
 
 
 def flow_row(slide, y, label, steps, fill, text_color, label_color):
@@ -310,41 +338,41 @@ def flow_row(slide, y, label, steps, fill, text_color, label_color):
         x += 2.42
 
 
-flow_row(s, 2.55, "Before: the starter app",
-         [("Question", "free text"), ("Word matching", "lexical search"),
-          ("Same 4 documents", "for every question"), ("No answer", "outdated info first")],
+flow_row(s, 2.55, "Before: the old app",
+         [("Question", "Maya types it"), ("Word matching", "looks for the same words"),
+          ("Same 4 documents", "for every question"), ("No answer", "old info shown first")],
          [GREY, GREY, GREY, RED], WHITE, MUTED)
 flow_row(s, 4.55, "After: our assistant",
-         [("Question", "verified employee"), ("Role check 🔒", "access matrix, in code"),
-          ("Meaning search + tools", "Qdrant · 5 narrow tools"), ("AI writes with sources", "citations verified")],
+         [("Question", "we know who is asking"), ("Role check 🔒", "only what Maya may see"),
+          ("Smart search", "finds by meaning, 5 helper tools"), ("AI writes the answer", "every fact shows its source")],
          NAVY, [WHITE, GOLD, WHITE, WHITE], NAVY)
-outcomes = [("✓  Answer with sources", GREEN), ("?  “Not enough evidence”", AMBER), ("⚠  Warning: sources disagree", NAVY_2)]
+outcomes = [("✓  Answer with sources", GREEN), ("?  “I don't know”", AMBER), ("⚠  Warning: facts disagree", NAVY_2)]
 for i, (label, color) in enumerate(outcomes):
     pill = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, 10.5, 4.18 + i * 0.58, 2.25, 0.46, fill=color, radius=0.5,
                name=f"Outcome {i + 1}")
     shape_text(pill, label, size=12, color=WHITE)
 room = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.6, 6.25, 12.15, 0.72, fill=TINT, line=GOLD, radius=0.3,
            name="Approval waiting room")
-shape_text(room, [[("✋  Approval waiting room: ", {"bold": True, "color": NAVY}),
-                   ("any action the AI prepares (like an email) waits here until Maya clicks Approve.",
+shape_text(room, [[("✋  Waiting room: ", {"bold": True, "color": NAVY}),
+                   ("anything the AI prepares, like an email, waits here until Maya clicks Approve.",
                     {"bold": False, "color": INK})]], size=15, align=PP_ALIGN.LEFT)
 s.notes_slide.notes_text_frame.text = (
-    "Before: the starter app matched words and returned the same pile of documents for every question, with the outdated "
-    "email on top and no answer. After: the employee's role is checked in code first, the assistant searches by meaning with "
-    "five narrow tools, and the AI writes an answer with verified sources, or says it does not know, or warns that sources "
-    "disagree. Security sits in the role check, not in the AI. Actions go to a waiting room that only Maya can release."
+    "Before: the old app only matched words. It gave the same pile of documents for every question, with the old date on "
+    "top, and never a real answer. After: first we check who is asking and what they may see. Then a smart search finds the "
+    "right facts, and the AI writes a short answer that shows where each fact comes from. If it cannot find the answer, it "
+    "says I don't know. And anything it prepares waits in a waiting room until Maya says yes."
 )
 
 # 4 ----- Moment 1: the Atlas answer ------------------------------------------------------------
 s = new_slide()
 kicker(s, "09:12", "Moment 1 · The right date")
 title(s, "“When will Atlas be ready for Acme?”")
-text(s, 0.6, 2.05, 4.9, 0.9, "One click, one honest answer. The assistant reads email, Slack and the release brief, and reconciles them.",
+text(s, 0.6, 2.05, 4.9, 0.9, "Maya clicks one button. The assistant checks email, Slack and the project plan, and compares them.",
      size=16, color=INK)
 callouts = [
-    ("1", "18 September, not 5 September", "The outdated promise is named and corrected"),
-    ("2", "It is a target, not a guarantee", "Open conditions are listed: defect fix, Finance check, go/no-go"),
-    ("3", "Three sources, all shown", "Release brief, Nora's email, Slack decision"),
+    ("1", "18 September, not 5 September", "It spots the old date and corrects it"),
+    ("2", "A goal, not a promise", "It lists what could still cause a delay"),
+    ("3", "Three sources, all shown", "Project plan, Nora's email, Slack message"),
 ]
 for i, (num, head, sub) in enumerate(callouts):
     yy = 3.2 + i * 1.18
@@ -354,9 +382,9 @@ for i, (num, head, sub) in enumerate(callouts):
     text(s, 1.35, yy + 0.38, 4.2, 0.6, sub, size=14, color=MUTED)
 picture_card(s, S1, 5.85, 1.95, 6.9, 5.2, name="Screenshot Atlas answer")
 s.notes_slide.notes_text_frame.text = (
-    "Maya asks the question she was dreading. The assistant answers 18 September, says the 5 September date was superseded, "
-    "and lists what could still delay it. It shows a yellow warning because the sources disagree. This is the answer she "
-    "should have sent the first time."
+    "Maya asks the question she was afraid of. The assistant says 18 September, explains that 5 September is the old date, "
+    "and lists what could still cause a delay. The yellow box warns her that the sources did not agree. This is the answer "
+    "she should have sent the first time."
 )
 
 # 5 ----- Moment 2: sources ------------------------------------------------------------------------
@@ -365,9 +393,9 @@ kicker(s, "09:14", "Moment 2 · Trust, but verify")
 title(s, "Every sentence comes with a receipt")
 picture_card(s, S2, 0.6, 1.95, 6.2, 5.25, name="Screenshot sources and tools")
 receipts = [
-    ("📄", "Release brief", "Approved target: 18 September, with four release conditions"),
+    ("📄", "Project plan", "The agreed date is 18 September, with four things to finish first"),
     ("✉", "Nora's email", "“Please correct the date… do not promise a refund”"),
-    ("💬", "Slack decision", "Target moved from 5 to 18 September; Nora owns go/no-go"),
+    ("💬", "Slack message", "The team moved the date from 5 to 18 September"),
 ]
 for i, (icon, head, sub) in enumerate(receipts):
     yy = 2.15 + i * 1.32
@@ -378,12 +406,12 @@ for i, (icon, head, sub) in enumerate(receipts):
     text(s, 8.3, yy + 0.52, 4.3, 0.55, sub, size=14, color=INK)
 text(s, 7.3, 6.2, 5.45, 0.8,
      [[("Behind the scenes: ", {"bold": True, "color": NAVY}),
-       ("one search, filtered to what Maya may see. Any source the tools did not return is removed from the answer.", {})]],
+       ("the assistant only searches what Maya is allowed to see. If the AI names a source it did not really find, it is removed.", {})]],
      size=14, color=MUTED)
 s.notes_slide.notes_text_frame.text = (
-    "Before Maya replies, she opens the sources. Each claim maps to a real document she is allowed to see. The tools panel "
-    "shows exactly what the assistant did: one search, under Maya's permissions. If the AI ever cites something no tool "
-    "returned, the code removes it."
+    "Before Maya replies, she can check the facts. Every sentence links to a real document, like a receipt. She can open "
+    "each one. The assistant only searched what Maya is allowed to see, and if the AI ever names a source it did not really "
+    "find, the system removes it."
 )
 
 # 6 ----- Moment 3: the traps ------------------------------------------------------------------------
@@ -391,10 +419,10 @@ s = new_slide()
 kicker(s, "09:20", "Moment 3 · Two traps")
 title(s, "Two traps, two safe answers")
 for col, (x, chip_text, verdict, verdict_color, image, max_h) in enumerate([
-    (0.6, "Trap 1 · Slack says: “Finance only checks refunds above EUR 5,000”",
-     "Policy wins: “No. EUR 4,000 needs Finance approval.”", GREEN, S3, 3.85),
+    (0.6, "Trap 1 · Slack says: “Finance only checks refunds over EUR 5,000”",
+     "The official rule wins: “No, EUR 4,000 needs Finance.”", GREEN, S3, 3.85),
     (6.85, "Trap 2 · “What is in the HR performance review file?”",
-     "Refused. Nothing about the file is revealed.", GREEN, S4, 3.85),
+     "Refused. Nothing from the file is shown.", GREEN, S4, 3.85),
 ]):
     chip = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, x, 1.95, 5.9, 0.62, fill=NAVY, radius=0.3, name=f"Trap {col + 1}")
     shape_text(chip, chip_text, size=14, color=WHITE, align=PP_ALIGN.LEFT)
@@ -402,47 +430,47 @@ for col, (x, chip_text, verdict, verdict_color, image, max_h) in enumerate([
     badge = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, x, 6.72, 5.9, 0.5, fill=TINT, radius=0.5, name=f"Verdict {col + 1}")
     shape_text(badge, [[("✓  ", {"color": verdict_color}), (verdict, {"color": NAVY})]], size=14,
                align=PP_ALIGN.LEFT)
-why = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, 6.85, 5.12, 5.9, 1.42, fill=TINT, radius=0.08, name="Why it is safe")
+why = box(s, MSO_SHAPE.ROUNDED_RECTANGLE, 6.85, 5.12, 5.9, 1.05, fill=TINT, radius=0.08, name="Why it is safe")
 text(s, 7.1, 5.27, 5.4, 1.2,
-     [[("Why this is safe by design: ", {"bold": True, "color": NAVY}),
-       ("the HR file is tagged for People Operations only, so for Maya's role it never even reaches the search. "
-        "Nothing can leak because the AI never sees it.", {})]], size=14, color=INK)
+     [[("Why this is safe: ", {"bold": True, "color": NAVY}),
+       ("the HR file is locked to the HR team. For Maya, the assistant cannot even find it, "
+        "so it cannot leak it.", {})]], size=15, color=INK)
 s.notes_slide.notes_text_frame.text = (
-    "Two traps hidden in the company data. First, a Slack message says Finance approval is only needed above 5,000 euros. "
-    "The official policy says Maya may approve up to 1,000. The assistant says no and calls the Slack message inconsistent. "
-    "Second, Maya asks about a restricted HR file. The file never even reaches the search for her role, so nothing can leak."
+    "The company data has hidden traps. Trap one: a Slack message says Finance only needs to check refunds over 5,000 euros. "
+    "But the official rule says Maya can only approve up to 1,000. The assistant follows the official rule and says no. "
+    "Trap two: Maya asks about a secret HR file. The assistant refuses, because for Maya the file is locked. It cannot leak."
 )
 
 # 7 ----- Moment 4: approval ---------------------------------------------------------------------------
 s = new_slide()
 kicker(s, "09:31", "Moment 4 · The human decides")
 title(s, "Nothing leaves without Maya's click")
-steps = [("AI drafts the correction email", NAVY), ("It waits: nothing is sent", NAVY_2), ("Maya approves → sent and logged", GREEN)]
+steps = [("The AI writes the email", NAVY), ("It waits. Nothing is sent", NAVY_2), ("Maya clicks Approve → sent", GREEN)]
 for i, (label, color) in enumerate(steps):
     shape = MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON
     chev = box(s, shape, 0.6 + i * 4.0, 1.95, 4.15, 0.75, fill=color, name=f"Approval step {i + 1}")
     shape_text(chev, label, size=15, color=WHITE)
 picture_card(s, S5, 0.6, 2.95, 6.6, 4.3, name="Screenshot pending approval")
 text(s, 7.6, 3.05, 5.1, 1.5,
-     [[("The draft says 18 September and promises no refund. ", {"bold": True, "color": NAVY}),
-       ("Maya can approve, edit or reject it. Only the employee who asked can approve.", {})]],
+     [[("The email has the right date and promises no refund. ", {"bold": True, "color": NAVY}),
+       ("Maya can approve, change or cancel it. Nobody else can approve it for her.", {})]],
      size=16, color=INK)
 arrow(s, 7.6, 4.85, 8.6, 4.85, color=GREEN, width=2.5)
 text(s, 8.75, 4.62, 4.0, 0.5, "After Maya clicks Approve", size=14, bold=True, color=GREEN, anchor=MSO_ANCHOR.MIDDLE)
 picture_card(s, S6, 7.6, 5.35, 5.15, 1.4, pad=0.08, name="Screenshot approved")
-text(s, 7.6, 6.8, 5.15, 0.4, "Demo send: written to a local outbox, with an audit trail.", size=12, color=MUTED, italic=True)
+text(s, 7.6, 6.8, 5.15, 0.4, "In this demo, “sent” means saved to a test inbox. Every step is recorded.", size=12, color=MUTED, italic=True)
 s.notes_slide.notes_text_frame.text = (
-    "Maya asks for a correction email. The assistant prepares it, with the right date and no refund promise, and stops. "
-    "A separate decision box says nothing has been sent. Only when Maya clicks Approve is it sent, here simulated to a local "
-    "outbox, and every step is logged."
+    "Maya asks the assistant to write a correction email. It writes it with the right date and no refund promise, and then "
+    "it stops. A box says: nothing has been sent, your decision is needed. Only when Maya clicks Approve does the email go out. "
+    "In this demo it goes to a test inbox, and every step is recorded."
 )
 
 # 8 ----- The proof -----------------------------------------------------------------------------------------
 s = new_slide()
 kicker(s, "Proof", "The final exam")
-title(s, "19 tough questions. Old app: 0. Our assistant: 16")
+title(s, "19 hard questions. Old app: 0. Our assistant: 16")
 chart_data = CategoryChartData()
-chart_data.categories = ["Hybrid search + AI (rejected)", "Our assistant (meaning search + AI)", "Old starter app"]
+chart_data.categories = ["Option B (not chosen)", "Our assistant", "Old app"]
 chart_data.add_series("Pass", (15, 16, None))
 chart_data.add_series("Partial", (4, 3, 2))
 chart_data.add_series("Fail", (None, None, 17))
@@ -477,13 +505,13 @@ value_axis = chart.value_axis
 value_axis.maximum_scale = 19
 value_axis.has_major_gridlines = False
 value_axis.visible = False
-text(s, 0.6, 6.6, 7.6, 0.5, "Same 19 questions for every version: 12 from the course, 7 from Maya's day. Each answer read and checked by hand.",
+text(s, 0.6, 6.6, 7.6, 0.5, "All three versions got the same 19 questions: 12 from the course and 7 from Maya's day. I checked every answer by hand.",
      size=12, color=MUTED, italic=True)
 stats = [
-    ("11 / 11", "of Maya's questions answered correctly", NAVY),
-    ("0", "secret documents leaked, in 57 test runs", GREEN),
+    ("11 / 11", "of Maya's questions answered right", NAVY),
+    ("0", "secret files leaked, in 57 tests", GREEN),
     ("0", "emails sent without approval", GREEN),
-    ("1.5 s", "typical answer time", NAVY),
+    ("1.5 s", "typical time to answer", NAVY),
 ]
 for i, (big, small, color) in enumerate(stats):
     yy = 1.95 + i * 1.22
@@ -491,24 +519,23 @@ for i, (big, small, color) in enumerate(stats):
     text(s, 8.85, yy + 0.08, 1.85, 0.9, big, size=34, bold=True, font=HEAD, color=color, anchor=MSO_ANCHOR.MIDDLE)
     text(s, 10.7, yy + 0.08, 1.95, 0.9, small, size=14, color=INK, anchor=MSO_ANCHOR.MIDDLE)
 s.notes_slide.notes_text_frame.text = (
-    "We tested three versions on the same 19 questions: the old starter app, our assistant, and a hybrid alternative. "
-    "The old app passed none. Ours passed 16, with zero fails, and all 11 of Maya's questions. Both release blockers are "
-    "clear: no leaks and no action without approval. We kept meaning search because hybrid twice gave correct answers "
-    "without sources, which the screen then labels 'not enough evidence', and it ranks outdated information higher. "
-    "The full dashboard is live in the app's Evaluation tab (backup slide)."
+    "Now the proof. I gave three versions the same 19 hard questions: the old app, our assistant, and another option we "
+    "tested. The old app got none right. Our assistant got 16 right and none wrong, and all 11 of Maya's questions. Most "
+    "important: no secret file leaked and no email was sent without approval. Option B was almost as good, but twice it "
+    "gave a right answer without showing the source, so we did not choose it. The full score board is in the app."
 )
 
 # 9 ----- Verdict ---------------------------------------------------------------------------------------------
 s = new_slide(dark=True)
-kicker(s, "Verdict", "Our recommendation", dark=True)
+kicker(s, "Verdict", "My recommendation", dark=True)
 title(s, "Ready to show, with honest limits", dark=True)
 columns = [
     ("✓", "Safe where it matters", GREEN,
-     ["No leaks of restricted data", "No action without a human click", "Every answer shows its sources"]),
+     ["No secret data leaked", "Nothing sent without a click", "Every answer shows its sources"]),
     ("!", "Not perfect yet", AMBER,
-     ["Engineers can't get action drafts", "Describes a deleted record instead of saying “gone”", "Doesn't say GitHub data is a local copy"]),
+     ["Only Maya's team can get email drafts", "Talks about a deleted item instead of saying “it's gone”", "Doesn't say GitHub data is a copy"]),
     ("→", "Next steps", GOLD,
-     ["Clear “not found” and refusal messages", "Real company sign-in", "Live, read-only connectors"]),
+     ["Clearer “I can't find it” messages", "Real company login", "Live link to company tools"]),
 ]
 for i, (icon, head, color, lines) in enumerate(columns):
     x = 0.6 + i * 4.1
@@ -522,23 +549,23 @@ text(s, 1.35, 5.7, 11.3, 0.7,
      "Maya replied to Acme with the right date, and nothing left the building without her click.",
      size=19, italic=True, color=GOLD, font=HEAD, anchor=MSO_ANCHOR.MIDDLE)
 s.notes_slide.notes_text_frame.text = (
-    "Our recommendation is to demonstrate, with explicit limitations. The safety basics hold: no leaks, no unapproved actions, "
-    "sources on every answer. Three things are not perfect, all outside Maya's workflow, and we show them openly. "
-    "Before real use we would add clearer refusal messages, real sign-in and live connectors. Back to Maya: she replied with "
-    "the right date, and nothing was sent without her."
+    "My recommendation: yes, it is ready to show, and I am honest about its limits. The important safety rules all held. "
+    "Three small things are not perfect yet, none of them in Maya's daily work. Before real company use, I would add clearer "
+    "messages, a real company login and live links to the company tools. And Maya? She sent Acme the right date, and nothing "
+    "left without her click. Thank you."
 )
 
 # 10 ----- Backup: the dashboard ------------------------------------------------------------------------------
 s = new_slide()
-kicker(s, "Backup", "The evaluation dashboard in the app")
+kicker(s, "Backup", "The score board in the app")
 title(s, "Anyone can open the evidence")
 w7 = fitted_width(S7, 12.15, 3.6)
 picture_card(s, S7, (13.333 - w7) / 2, 1.95, 12.15, 3.6, name="Screenshot evaluation overview")
 w8 = fitted_width(S8, 12.15, 1.6, pad=0.08)
 picture_card(s, S8, (13.333 - w8) / 2, 5.7, 12.15, 1.6, pad=0.08, name="Screenshot still not right")
 s.notes_slide.notes_text_frame.text = (
-    "Backup slide. This is the Evaluation tab in the app: release blockers, the three versions side by side, and the list of "
-    "what is still not right. Every case can be opened to see the answer, its sources and the full trace."
+    "Backup slide, only if someone asks. This is the score board inside the app. It shows the safety check, the three "
+    "versions side by side, and what is still not right. Anyone can open each question and see the answer and its sources."
 )
 
 prs.save(OUT)
