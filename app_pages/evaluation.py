@@ -152,9 +152,14 @@ with st.container(border=True):
     surface = "#0e1117" if st.context.theme.type == "dark" else "#ffffff"
     chart = (
         alt.Chart(counts)
-        .mark_bar(cornerRadius=4, stroke=surface, strokeWidth=2)
+        .mark_bar(cornerRadius=4, stroke=surface, strokeWidth=2, size=34)
         .encode(
-            y=alt.Y("Version:N", sort=[VARIANT_LABELS[v] for v in present], title=None),
+            y=alt.Y(
+                "Version:N",
+                sort=[VARIANT_LABELS[v] for v in present],
+                title=None,
+                axis=alt.Axis(labelLimit=260, labelFontSize=13),
+            ),
             x=alt.X("Cases:Q", title="Number of cases", axis=alt.Axis(tickMinStep=1, grid=False)),
             color=alt.Color(
                 "Grade:N",
@@ -165,9 +170,9 @@ with st.container(border=True):
             tooltip=["Version", "Grade", "Cases"],
         )
         .transform_calculate(grade_rank="indexof(['Pass','Partial','Fail'], datum.Grade)")
-        .properties(height=60 * len(present))
+        .properties(height=56 * len(present))
     )
-    st.altair_chart(chart, alt="Stacked bars of pass, partial and fail counts for each product version")
+    st.altair_chart(chart, height=56 * len(present) + 90, alt="Stacked bars of pass, partial and fail counts for each product version")
 
 # ----- 4. Layers and categories ---------------------------------------------------------------
 left, right = st.columns(2)
